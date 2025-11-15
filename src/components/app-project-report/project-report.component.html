@@ -1,0 +1,59 @@
+<div class="report-container">
+	<div
+		*ngFor="let project of projects; let i = index"
+		[class.page-break-before]="i > 0"
+	>
+		<div class="project-header">
+			<h1>{{ project.name }}</h1>
+			<p class="project-meta">
+				<strong>Project ID:</strong> {{ project.id }} |
+				<strong>Period:</strong> {{ project.startDate }} -
+				{{ project.endDate }}
+			</p>
+			<p class="project-description">{{ project.description }}</p>
+		</div>
+
+		<div class="project-content">
+			<table class="data-table">
+				<thead>
+					<tr>
+						<th>#</th>
+						<th>Item Name</th>
+						<th>Status</th>
+						<th>Value</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr *ngFor="let item of project.items; let j = index">
+						<td>{{ j + 1 }}</td>
+						<td>{{ item.name }}</td>
+						<td>
+							<span
+								[class]="
+									'badge badge-' + item.status.toLowerCase()
+								"
+							>
+								{{ item.status }}
+							</span>
+						</td>
+						<td>{{ item.value | currency }}</td>
+					</tr>
+				</tbody>
+				<tfoot>
+					<tr>
+						<td colspan="3"><strong>Total</strong></td>
+						<td>
+							<strong>{{
+								calculateTotal(project.items) | currency
+							}}</strong>
+						</td>
+					</tr>
+				</tfoot>
+			</table>
+		</div>
+
+		<div class="project-footer">
+			<p>Generated on: {{ currentDate | date : 'long' }}</p>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,40 @@
+<div class="container">
+			<h1>PDF Export Examples</h1>
+
+			<div class="button-group">
+				<button
+					(click)="exportWithPreview()"
+					class="btn btn-primary"
+				>
+					📄 Export with Preview
+				</button>
+
+				<button
+					(click)="exportWithoutPreview()"
+					class="btn btn-success"
+				>
+					⬇️ Export without Preview
+				</button>
+
+				<button
+					(click)="exportSingleProject()"
+					class="btn btn-info"
+				>
+					📋 Export Single Project
+				</button>
+
+				<button
+					(click)="exportFromHtml()"
+					class="btn btn-warning"
+				>
+					🔧 Export from HTML
+				</button>
+			</div>
+
+			<div class="info-box">
+				<h3>Sample Data Info:</h3>
+				<p>Total Projects: {{ projects.length }}</p>
+				<p>Each project has different number of rows (5-15 items)</p>
+				<p>Each project will start on a new page in the PDF</p>
+			</div>
+		</div>
